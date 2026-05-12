@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import CoupleBackgroundOverlays from "./CoupleBackgroundOverlays";
 import { MapPin } from "./icons";
 
 const MAPS_URL = "https://maps.app.goo.gl/9riRropDyftBGLnZ9";
@@ -20,15 +21,13 @@ export default function Hero() {
           priority
           sizes="100vw"
           className="object-cover object-right"
+          style={{ objectPosition: "right center" }}
           onError={(e) => {
             const target = e.currentTarget as HTMLImageElement;
             target.src = "/assets/couple-placeholder.svg";
           }}
         />
-        <div className="absolute inset-0 bg-ink-900/30" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink-900/40 via-ink-900/10 to-ink-900/70" />
-        <div className="absolute inset-0 bg-vignette" />
-        <div className="grain-overlay" />
+        <CoupleBackgroundOverlays />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-6 py-24 text-center sm:py-32">

@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import CoupleBackgroundOverlays from "./CoupleBackgroundOverlays";
 
 type Phase = "idle" | "vibrating" | "cracking" | "opening" | "done";
 
@@ -55,7 +56,7 @@ export default function EnvelopeIntro({ onOpened }: Props) {
     phase === "opening" || phase === "done"
       ? {
           opacity: 1,
-          scale: 1.04,
+          scale: 1,
           transition: { duration: 1.8, ease: [0.22, 1, 0.36, 1], delay: 0.35 },
         }
       : { opacity: 0, scale: 0.88 };
@@ -74,7 +75,7 @@ export default function EnvelopeIntro({ onOpened }: Props) {
         initial={{ opacity: 0, scale: 0.88 }}
       >
         <CoupleImage />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink-900/35 via-transparent to-ink-900/55" />
+        <CoupleBackgroundOverlays />
       </motion.div>
 
       <motion.div
@@ -217,8 +218,9 @@ function CoupleImage() {
         alt="T & P"
         fill
         priority
-        sizes="(max-width: 768px) 90vw, 560px"
+        sizes="100vw"
         className="object-cover object-right"
+        style={{ objectPosition: "right center" }}
       />
     </div>
   );
