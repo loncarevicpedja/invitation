@@ -70,7 +70,7 @@ export default function RSVP() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden py-28 sm:py-40">
+    <section className="relative isolate overflow-hidden pt-20 pb-28 sm:pt-28 sm:pb-40">
       <div className="absolute inset-0 -z-10 paper-surface" />
       <div className="grain-overlay" />
       <div
@@ -143,10 +143,6 @@ export default function RSVP() {
             <Calendar className="h-4 w-4" />
             Dodaj podsetnik u kalendar
           </button>
-
-          <p className="mt-4 font-serif italic text-ink-400 text-xs">
-            Preuzima .ics fajl · podsetnik za 01.08.2026.
-          </p>
         </motion.div>
       </div>
     </section>

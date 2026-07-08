@@ -24,55 +24,41 @@ const EVENTS: EventItem[] = [
     time: "10:00",
     title: "Skup svatova kod porodične kuće na Šestovu",
     mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=%C5%A0estovo",
+      "https://maps.app.goo.gl/dWvZpV3xfB7EUZDr9",
     icon: House,
-  },
-  {
-    time: "11:00",
-    title: "Polazak svatova po mladu",
-    mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=%C5%A0estovo",
-    icon: Car,
   },
   {
     time: "11:30",
     title: "Dolazak kod mladine kuće",
     mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=mladina+ku%C4%87a",
+      "https://maps.app.goo.gl/4xNPtHLccS3jSteP8",
     icon: Bride,
   },
   {
     time: "14:00",
     title: "Crkveno venčanje u Crkvi Svetog Nikole",
     mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Crkva+Svetog+Nikole",
+      "https://maps.app.goo.gl/rE2sZBaNwnBY5vAr5",
     icon: Church,
   },
   {
     time: "15:30",
-    title: "Građansko venčanje u dvorištu crkve",
+    title: "Građansko venčanje",
     mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Crkva+Svetog+Nikole",
+      "https://maps.app.goo.gl/rE2sZBaNwnBY5vAr5",
     icon: Rings,
-  },
-  {
-    time: "16:30",
-    title: "Povratak kod porodične kuće radi običaja",
-    mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=%C5%A0estovo",
-    icon: Tradition,
   },
   {
     time: "18:00",
     title: "Početak proslave u svečanoj sali",
-    mapsUrl: "https://maps.app.goo.gl/9riRropDyftBGLnZ9",
+    mapsUrl: "https://maps.app.goo.gl/6SavC68PPYxy8kD98",
     icon: Champagne,
   },
 ];
 
 export default function Timeline() {
   return (
-    <section className="relative isolate overflow-hidden py-28 sm:py-40">
+    <section className="relative isolate overflow-hidden pt-20 pb-28 sm:pt-32 sm:pb-40">
       <div className="absolute inset-0 -z-10 paper-surface" />
       <div className="grain-overlay" />
 
@@ -82,28 +68,28 @@ export default function Timeline() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="mb-20 text-center"
+          className="mb-10 overflow-visible text-center sm:mb-12"
         >
-          <div className="flex items-center justify-center gap-4 text-[0.62rem] sm:text-xs tracking-[0.55em] uppercase text-ink-500/80">
+          <div className="flex items-center justify-center gap-4 text-xs sm:text-sm tracking-[0.55em] uppercase text-ink-500/80">
             <span className="h-px w-10 bg-gold/60" />
             <span>Program dana</span>
             <span className="h-px w-10 bg-gold/60" />
           </div>
           <h2
-            className="mt-6 font-script gold-text"
-            style={{ fontSize: "clamp(3.5rem, 9vw, 6rem)", lineHeight: 1 }}
+            className="mt-6 overflow-visible pt-1 font-script gold-text leading-[1.15] tracking-[-0.01em]"
+            style={{ fontSize: "clamp(3.5rem, 9vw, 6rem)" }}
           >
             Naš dan
           </h2>
-          <p className="mt-4 font-serif italic text-ink-500 text-base sm:text-lg">
+          <p className="mt-2 font-serif italic text-ink-500 text-lg sm:text-xl">
             Subota · 05. septembar 2026.
           </p>
         </motion.div>
 
         <div className="relative">
-          <div className="pointer-events-none absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-gold/55 to-transparent sm:block" />
+          <div className="pointer-events-none absolute left-1/2 top-0 hidden h-full w-0.5 -translate-x-1/2 bg-gradient-to-b from-transparent via-gold/65 to-transparent sm:block" />
 
-          <div className="pointer-events-none absolute left-[1.45rem] top-0 h-full w-px bg-gradient-to-b from-transparent via-gold/55 to-transparent sm:hidden" />
+          <div className="pointer-events-none absolute left-[1.45rem] top-0 h-full w-0.5 bg-gradient-to-b from-transparent via-gold/65 to-transparent sm:hidden" />
 
           <ul className="flex flex-col gap-10 sm:gap-14">
             {EVENTS.map((event, i) => (
@@ -126,6 +112,12 @@ function TimelineRow({
   const isLeft = index % 2 === 0;
   const Icon = event.icon;
 
+  const iconBadge = (
+    <div className="flex h-12 w-12 flex-none items-center justify-center rounded-full border border-gold/70 bg-champagne-100/90 text-ink-700 shadow-inner">
+      <Icon className="h-6 w-6" />
+    </div>
+  );
+
   return (
     <li className="relative sm:grid sm:grid-cols-2 sm:gap-12">
       <motion.div
@@ -141,16 +133,16 @@ function TimelineRow({
           isLeft ? "sm:col-start-1" : "sm:col-start-2"
         }`}
       >
-        <div className="absolute left-0 top-1.5 sm:hidden">
-          <NodeDot />
+        <div className="absolute left-0 top-1/2 z-10 -translate-y-1/2 sm:hidden">
+          {iconBadge}
         </div>
 
         <div
-          className={`hidden sm:flex absolute top-3 ${
+          className={`absolute top-1/2 z-10 hidden -translate-y-1/2 sm:block ${
             isLeft ? "right-[-3.05rem]" : "left-[-3.05rem]"
           }`}
         >
-          <NodeDot />
+          {iconBadge}
         </div>
 
         <article className="glass-card relative overflow-hidden rounded-2xl px-6 py-6 sm:px-7 sm:py-7">
@@ -158,41 +150,29 @@ function TimelineRow({
             <div className="absolute -top-12 -right-10 h-32 w-32 rounded-full bg-gold/15 blur-3xl" />
           </div>
 
-          <div className="relative flex items-start gap-5">
-            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-full border border-gold/45 bg-champagne-100/50 text-ink-700 shadow-inner">
-              <Icon className="h-6 w-6" />
-            </div>
-            <div className="flex-1">
-              <p className="font-serif text-[0.7rem] tracking-[0.4em] uppercase text-ink-400">
+          <div className="relative flex items-center gap-5">
+            <div className="min-w-0 flex-1 text-left">
+              <p className="font-serif text-[0.8rem] font-bold tracking-[0.4em] uppercase text-ink-400">
                 {event.time}
               </p>
               <h3 className="mt-1 font-serif text-lg sm:text-xl text-ink-900 leading-snug text-balance">
                 {event.title}
               </h3>
-              <a
-                href={event.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="luxury-button luxury-button-light mt-5"
-              >
-                <MapPin className="h-3.5 w-3.5" />
-                Vidi lokaciju
-              </a>
             </div>
+            <a
+              href={event.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Vidi lokaciju"
+              className="luxury-button luxury-button-light !gap-0 !p-0 flex h-12 w-12 flex-none items-center justify-center !rounded-full"
+            >
+              <MapPin className="h-4 w-4" />
+            </a>
           </div>
         </article>
       </motion.div>
 
       <div className="hidden sm:block" />
     </li>
-  );
-}
-
-function NodeDot() {
-  return (
-    <span className="relative flex h-4 w-4 items-center justify-center">
-      <span className="absolute inset-0 rounded-full bg-gold/30 blur-md" />
-      <span className="relative h-2.5 w-2.5 rounded-full bg-gold shadow-[0_0_0_3px_rgba(246,241,232,0.85)]" />
-    </span>
   );
 }

@@ -48,12 +48,21 @@ export default function Page() {
         <Hero />
         <Timeline />
         <RSVP />
-        <footer className="relative py-12 text-center text-xs tracking-[0.4em] uppercase text-ink-400/80">
-          <div className="gold-divider mx-auto mb-6 w-32" />
+        <footer className="relative py-6 text-center text-xs tracking-[0.4em] uppercase text-ink-400/80">
+          <div className="gold-divider mx-auto mb-4 w-32" />
           <p className="font-serif italic text-ink-500">
             T &nbsp;·&nbsp; P
           </p>
           <p className="mt-2">05 · 09 · 2026</p>
+          <p className="mt-6 text-[0.55rem] normal-case tracking-normal text-ink-400/60">
+            Created by KlikMoment ·{" "}
+            <a
+              href="mailto:klikmoment26@gmail.com"
+              className="transition-colors hover:text-ink-500"
+            >
+              klikmoment26@gmail.com
+            </a>
+          </p>
         </footer>
       </div>
     </main>
