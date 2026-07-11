@@ -32,7 +32,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.6, ease: "easeOut", delay: 0.2 }}
-          className="w-full text-balance font-serif italic text-champagne-100/95 text-[20px]"
+          className="w-full text-balance font-serif italic text-champagne-100/95 text-[20px] leading-snug"
         >
           Sa neizmernom radošću pozivamo Vas da svojim prisustvom uveličate
           početak našeg zajedničkog života.
@@ -56,14 +56,14 @@ export default function Hero() {
           transition={{ duration: 1.4, ease: "easeOut", delay: 1.6 }}
           className="mt-4 flex flex-col items-center"
         >
-          <div className="flex items-center gap-4 text-[0.62rem] sm:text-xs tracking-[0.55em] uppercase text-champagne-100/70">
-            <span className="h-px w-10 bg-gold/60" />
+          <div className="flex items-center gap-3 text-[0.55rem] sm:text-[0.62rem] tracking-[0.5em] uppercase text-champagne-100/70">
+            <span className="h-px w-8 bg-gold/60" />
             <span>Save the date</span>
-            <span className="h-px w-10 bg-gold/60" />
+            <span className="h-px w-8 bg-gold/60" />
           </div>
           <p
-            className="mt-5 font-serif tracking-[0.3em] text-champagne-100"
-            style={{ fontSize: "clamp(2.4rem, 8vw, 4.5rem)", lineHeight: 1 }}
+            className="mt-3 font-serif tracking-[0.28em] text-champagne-100"
+            style={{ fontSize: "clamp(2rem, 6.5vw, 3.5rem)", lineHeight: 1 }}
           >
             05<span className="text-gold mx-2">·</span>09<span className="text-gold mx-2">·</span>2026
           </p>
@@ -73,7 +73,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.4, ease: "easeOut", delay: 1.95 }}
-          className="mt-12 flex flex-col items-center"
+          className="mt-8 flex flex-col items-center"
         >
           <p className="font-serif italic text-champagne-100/80 text-sm sm:text-base tracking-wider">
             Svečana sala
@@ -83,6 +83,11 @@ export default function Hero() {
             style={{ fontSize: "clamp(1.6rem, 4.5vw, 2.4rem)" }}
           >
             “Exclusive L”
+          </p>
+          <p className="mt-6 font-serif italic text-champagne-100/75 text-[20px] leading-snug tracking-wide">
+            S poštovanjem,
+            <br />
+            porodica Lončarević
           </p>
         </motion.div>
 
