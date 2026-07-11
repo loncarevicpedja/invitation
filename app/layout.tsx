@@ -28,6 +28,10 @@ export const metadata: Metadata = {
   title: "T & P · 05.09.2026.",
   description:
     "Sa neizmernom radošću pozivamo Vas da svojim prisustvom uveličate početak našeg zajedničkog života.",
+  icons: {
+    icon: "/assets/seal.png",
+    apple: "/assets/seal.png",
+  },
   openGraph: {
     title: "T & P · Pozivnica",
     description:
