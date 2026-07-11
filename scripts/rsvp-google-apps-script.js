@@ -1,9 +1,4 @@
-// Paste into Google Sheet → Extensions → Apps Script
-// Deploy as Web app (Execute as: Me, Who has access: Anyone)
-// After any change: Deploy → Manage deployments → Edit → New version → Deploy
-// Open the /exec URL once in browser while logged in as owner to authorize.
-
-function doGet(e) {
+unction doGet(e) {
   return handleRsvp(e.parameter);
 }
 
