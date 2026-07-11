@@ -33,7 +33,7 @@ function parseScriptResponse(text: string): { ok?: boolean; error?: string } | n
 }
 
 export async function POST(request: Request) {
-  const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
+  const scriptUrl = process.env.GOOGLE_SCRIPT_URL?.trim();
 
   if (!scriptUrl) {
     return NextResponse.json(
