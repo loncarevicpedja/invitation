@@ -72,6 +72,53 @@ body {
     background-position: center;
   }
 
+  .invitation-shell {
+    container-type: inline-size;
+  }
+
+  @media (min-width: 1024px) {
+    html,
+    body,
+    .invitation-stage,
+    .invitation-intro {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(212, 176, 106, 0.08), transparent 70%),
+        linear-gradient(165deg, #2e2720 0%, #3f3528 45%, #2a2318 100%);
+    }
+
+    .invitation-stage {
+      min-height: 100vh;
+    }
+
+    .invitation-intro {
+      display: flex;
+      justify-content: center;
+    }
+
+    .invitation-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      margin-left: auto;
+      margin-right: auto;
+      isolation: isolate;
+      background: var(--color-champagne);
+      box-shadow:
+        0 0 0 1px rgba(212, 176, 106, 0.18),
+        0 28px 70px -12px rgba(0, 0, 0, 0.55),
+        0 12px 32px -8px rgba(63, 53, 40, 0.35);
+    }
+
+    .invitation-shell--fill {
+      height: 100%;
+    }
+
+    .invitation-shell > .pointer-events-none.fixed {
+      position: absolute !important;
+    }
+  }
+
   .gold-text {
     background: linear-gradient(120deg, #b8924d 0%, #e6c98a 35%, #fff3d6 50%, #e6c98a 65%, #b8924d 100%);
     background-size: 220% auto;

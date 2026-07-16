@@ -23,7 +23,7 @@ export default function Page() {
   }, []);
 
   return (
-    <main className="relative overflow-x-hidden">
+    <main className="invitation-stage relative overflow-x-hidden">
       <AnimatePresence>
         {!opened && (
           <motion.section
@@ -31,16 +31,18 @@ export default function Page() {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[60]"
+            className="invitation-intro fixed inset-0 z-[60]"
           >
-            <EnvelopeIntro onOpened={handleOpened} />
+            <div className="invitation-shell invitation-shell--fill h-full w-full">
+              <EnvelopeIntro onOpened={handleOpened} />
+            </div>
           </motion.section>
         )}
       </AnimatePresence>
 
       <div
         aria-hidden={!opened}
-        className={`transition-opacity duration-700 ${
+        className={`invitation-shell transition-opacity duration-700 ${
           opened ? "opacity-100" : "opacity-0"
         }`}
       >

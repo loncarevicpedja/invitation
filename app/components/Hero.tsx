@@ -16,7 +16,7 @@ export default function Hero() {
           alt="T & P"
           fill
           priority
-          sizes="100vw"
+          sizes="(min-width: 1024px) 430px, 100vw"
           className="object-cover object-right"
           style={{ objectPosition: "right center" }}
           onError={(e) => {
@@ -43,7 +43,7 @@ export default function Hero() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 2, ease: [0.22, 1, 0.36, 1], delay: 0.8 }}
           className="mt-8 mb-2 flex w-full flex-col items-center overflow-visible font-script gold-text leading-[1.05] tracking-[-0.01em]"
-          style={{ fontSize: "clamp(5rem, 22vw, 11rem)" }}
+          style={{ fontSize: "clamp(5rem, 22cqw, 11rem)" }}
         >
           <span>Tijana</span>
           <span className="my-1 text-[0.38em] font-serif italic text-champagne-100/80">&amp;</span>
@@ -63,7 +63,7 @@ export default function Hero() {
           </div>
           <p
             className="mt-3 font-serif tracking-[0.28em] text-champagne-100"
-            style={{ fontSize: "clamp(2rem, 6.5vw, 3.5rem)", lineHeight: 1 }}
+            style={{ fontSize: "clamp(2rem, 6.5cqw, 3.5rem)", lineHeight: 1 }}
           >
             05<span className="text-gold mx-2">·</span>09<span className="text-gold mx-2">·</span>2026
           </p>
@@ -80,7 +80,7 @@ export default function Hero() {
           </p>
           <p
             className="mt-1 font-serif text-champagne-100"
-            style={{ fontSize: "clamp(1.6rem, 4.5vw, 2.4rem)" }}
+            style={{ fontSize: "clamp(1.6rem, 4.5cqw, 2.4rem)" }}
           >
             “Exclusive L”
           </p>

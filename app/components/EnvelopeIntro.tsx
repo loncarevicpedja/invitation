@@ -124,7 +124,7 @@ export default function EnvelopeIntro({ onOpened }: Props) {
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 z-[5] -translate-x-1/2 -translate-y-1/2"
         style={{
-          width: "clamp(140px, 30vw, 240px)",
+          width: "clamp(140px, 30cqw, 240px)",
           aspectRatio: "1 / 1",
           marginTop: "40px",
         }}
@@ -156,7 +156,7 @@ export default function EnvelopeIntro({ onOpened }: Props) {
                 alt="Vosak pečat"
                 fill
                 priority
-                sizes="240px"
+                sizes="140px"
                 className="select-none object-contain drop-shadow-seal"
                 draggable={false}
               />

@@ -87,11 +87,9 @@ export default function Timeline() {
         </motion.div>
 
         <div className="relative">
-          <div className="pointer-events-none absolute left-1/2 top-0 hidden h-full w-0.5 -translate-x-1/2 bg-gradient-to-b from-transparent via-gold/65 to-transparent sm:block" />
+          <div className="pointer-events-none absolute left-[1.45rem] top-0 h-full w-0.5 bg-gradient-to-b from-transparent via-gold/65 to-transparent" />
 
-          <div className="pointer-events-none absolute left-[1.45rem] top-0 h-full w-0.5 bg-gradient-to-b from-transparent via-gold/65 to-transparent sm:hidden" />
-
-          <ul className="flex flex-col gap-10 sm:gap-14">
+          <ul className="flex flex-col gap-10">
             {EVENTS.map((event, i) => (
               <TimelineRow key={event.time + i} event={event} index={i} />
             ))}
@@ -109,7 +107,6 @@ function TimelineRow({
   event: EventItem;
   index: number;
 }) {
-  const isLeft = index % 2 === 0;
   const Icon = event.icon;
 
   const iconBadge = (
@@ -119,7 +116,7 @@ function TimelineRow({
   );
 
   return (
-    <li className="relative sm:grid sm:grid-cols-2 sm:gap-12">
+    <li className="relative">
       <motion.div
         initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -129,23 +126,13 @@ function TimelineRow({
           ease: [0.22, 1, 0.36, 1],
           delay: 0.05 * index,
         }}
-        className={`relative pl-14 sm:pl-0 ${
-          isLeft ? "sm:col-start-1" : "sm:col-start-2"
-        }`}
+        className="relative pl-14"
       >
-        <div className="absolute left-0 top-1/2 z-10 -translate-y-1/2 sm:hidden">
+        <div className="absolute left-0 top-1/2 z-10 -translate-y-1/2">
           {iconBadge}
         </div>
 
-        <div
-          className={`absolute top-1/2 z-10 hidden -translate-y-1/2 sm:block ${
-            isLeft ? "right-[-3.05rem]" : "left-[-3.05rem]"
-          }`}
-        >
-          {iconBadge}
-        </div>
-
-        <article className="glass-card relative overflow-hidden rounded-2xl px-6 py-6 sm:px-7 sm:py-7">
+        <article className="glass-card relative overflow-hidden rounded-2xl px-6 py-6">
           <div className="pointer-events-none absolute inset-0 opacity-50">
             <div className="absolute -top-12 -right-10 h-32 w-32 rounded-full bg-gold/15 blur-3xl" />
           </div>
@@ -155,7 +142,7 @@ function TimelineRow({
               <p className="font-serif text-[0.8rem] font-bold tracking-[0.4em] uppercase text-ink-400">
                 {event.time}
               </p>
-              <h3 className="mt-1 font-serif text-lg sm:text-xl text-ink-900 leading-snug text-balance">
+              <h3 className="mt-1 font-serif text-lg text-ink-900 leading-snug text-balance">
                 {event.title}
               </h3>
             </div>
@@ -171,8 +158,6 @@ function TimelineRow({
           </div>
         </article>
       </motion.div>
-
-      <div className="hidden sm:block" />
     </li>
   );
 }
