@@ -28,8 +28,8 @@ function formatICSDate(d: Date) {
 }
 
 function buildICS() {
-  const start = new Date(Date.UTC(2026, 7, 1, 8, 0, 0));
-  const end = new Date(Date.UTC(2026, 7, 1, 9, 0, 0));
+  const start = new Date(Date.UTC(2026, 7, 15, 8, 0, 0));
+  const end = new Date(Date.UTC(2026, 7, 15, 9, 0, 0));
   const stamp = new Date();
 
   const lines = [
@@ -39,7 +39,7 @@ function buildICS() {
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:rsvp-tp-2026-08-01@wedding`,
+    `UID:rsvp-tp-2026-08-15@wedding`,
     `DTSTAMP:${formatICSDate(stamp)}`,
     `DTSTART:${formatICSDate(start)}`,
     `DTEND:${formatICSDate(end)}`,
@@ -174,7 +174,7 @@ export default function RSVP() {
             className="mt-2 font-serif tracking-[0.18em] text-ink-900"
             style={{ fontSize: "clamp(1.6rem, 5vw, 2.2rem)" }}
           >
-            1. avgusta 2026.
+            15. avgusta 2026.
           </p>
           <p className="mt-4 font-serif italic text-ink-700 text-base sm:text-lg leading-relaxed text-balance">
             pozivom na broj:
@@ -303,7 +303,7 @@ export default function RSVP() {
             Dodajte sebi podsetnik za potvrdu dolaska
           </p>
           <p className="mt-2 font-serif italic text-ink-500 text-sm">
-            Podsetnik za 1. avgust 2026.
+            Podsetnik za 15. avgust 2026.
           </p>
 
           <button
